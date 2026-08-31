@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบจัดการห้องเรียนและเช็กชื่อสะสมคะแนน</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans p-4 md:p-8">
+    <div class="max-w-6xl mx-auto space-y-6">
+        
+        <h1 class="text-3xl font-bold text-center text-blue-600 mb-8">ระบบจัดการห้องเรียน & เช็กชื่อสะสมคะแนน</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-xl font-bold mb-4 text-gray-800">1. สร้างห้องเรียนใหม่</h2>
+                <form id="create-room-form" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">ชื่อห้องเรียน</label>
+                        <input type="text" id="room-name" required class="w-full mt-1 p-2 border rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">วันที่</label>
+                            <input type="date" id="room-date" required class="w-full mt-1 p-2 border rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">เวลา</label>
+                            <input type="time" id="room-time" required class="w-full mt-1 p-2 border rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition">สร้างห้องเรียน</button>
+                </form>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-xl font-bold mb-4 text-gray-800">2. เช็กอินเข้าห้องเรียน</h2>
+                <form id="checkin-form" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">เลือกห้องเรียน</label>
+                        <select id="checkin-room-select" required class="w-full mt-1 p-2 border rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
+                            <option value="">-- เลือกห้องเรียน --</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">รหัสนักเรียน / ผู้ใช้งาน</label>
+                        <input type="text" id="student-id" placeholder="เช่น 66001" required class="w-full mt-1 p-2 border rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <button type="submit" class="w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700 transition">ลงชื่อเข้าเรียน</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-md">
+            <h2 class="text-xl font-bold mb-4 text-gray-800">3. รายการห้องเรียนและการให้คะแนน</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-100 text-gray-700 border-b">
+                            <th class="p-3">ชื่อห้องเรียน</th>
+                            <th class="p-3">วัน-เวลา</th>
+                            <th class="p-3">ผู้เช็กชื่อเข้าเรียน</th>
+                            <th class="p-3">ให้คะแนนห้อง</th>
+                            <th class="p-3 text-center">จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rooms-list">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-xl font-bold mb-4 text-gray-800">4. คะแนนรวมสะสมทุกห้อง</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-100 text-gray-700 border-b">
+                                <th class="p-3">รหัสนักเรียน</th>
+                                <th class="p-3 text-right">คะแนนรวมสะสม</th>
+                            </tr>
+                        </thead>
+                        <tbody id="total-scores-list">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-xl font-bold mb-4 text-gray-800">5. สรุปคะแนนประจำสัปดาห์</h2>
+                <div class="flex gap-2 mb-4">
+                    <input type="week" id="weekly-picker" class="p-2 border rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
+                    <button onclick="renderWeeklySummary()" class="bg-purple-600 text-white px-4 py-2 rounded-md hover:bg-purple-700 transition">สรุปคะแนน</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-100 text-gray-700 border-b">
+                                <th class="p-3">รหัสนักเรียน</th>
+                                <th class="p-3 text-right">คะแนนสัปดาห์นี้</th>
+                            </tr>
+                        </thead>
+                        <tbody id="weekly-scores-list">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Store
+        let rooms = JSON.parse(localStorage.getItem('rooms')) || [];
+
+        function saveData() {
+            localStorage.setItem('rooms', JSON.stringify(rooms));
+            renderAll();
+        }
+
+        // 1. สร้างห้องเรียน
+        document.getElementById('create-room-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newRoom = {
+                id: Date.now().toString(),
+                name: document.getElementById('room-name').value,
+                date: document.getElementById('room-date').value,
+                time: document.getElementById('room-time').value,
+                students: [], // รายชื่อรหัสนักเรียนที่เช็กอิน
+                totalScore: 0 // คะแนนรวมที่ครูระบุให้ห้องนี้
+            };
+            rooms.push(newRoom);
+            saveData();
+            e.target.reset();
+        });
+
+        // 2. เช็กอินเข้าห้องเรียน (ห้ามซ้ำ)
+        document.getElementById('checkin-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const roomId = document.getElementById('checkin-room-select').value;
+            const studentId = document.getElementById('student-id').value.trim();
+            const room = rooms.find(r => r.id === roomId);
+
+            if (!room) return alert('กรุณาเลือกห้องเรียน');
+
+            if (room.students.includes(studentId)) {
+                alert(`รหัส ${studentId} ได้เช็กอินเข้าห้องนี้ไปแล้ว!`);
+                return;
+            }
+
+            room.students.push(studentId);
+            saveData();
+            document.getElementById('student-id').value = '';
+            alert(`เช็กอินรหัส ${studentId} เรียบร้อยแล้ว`);
+        });
+
+        // 3. ให้คะแนนห้องเรียน
+        function assignScore(roomId) {
+            const scoreInput = document.getElementById(`score-input-${roomId}`).value;
+            const score = parseFloat(scoreInput);
+            if (isNaN(score) || score < 0) return alert('กรุณาระบุคะแนนให้ถูกต้อง');
+
+            const room = rooms.find(r => r.id === roomId);
+            if (room) {
+                room.totalScore = score;
+                saveData();
+            }
+        }
+
+        // 6. ลบห้องเรียน
+        function deleteRoom(roomId) {
+            if (confirm('คุณต้องการลบห้องเรียนนี้ใช่หรือไม่?')) {
+                rooms = rooms.filter(r => r.id !== roomId);
+                saveData();
+            }
+        }
+
+        // คำนวณคะแนนรวมทั้งหมด (ข้อ 4)
+        function calculateTotalScores() {
+            const totals = {};
+            rooms.forEach(room => {
+                if (room.students.length > 0 && room.totalScore > 0) {
+                    const avgScore = room.totalScore / room.students.length;
+                    room.students.forEach(studentId => {
+                        totals[studentId] = (totals[studentId] || 0) + avgScore;
+                    });
+                }
+            });
+            return totals;
+        }
+
+        // 5. สรุปคะแนนประจำสัปดาห์
+        function renderWeeklySummary() {
+            const weekPicker = document.getElementById('weekly-picker').value;
+            const tbody = document.getElementById('weekly-scores-list');
+            tbody.innerHTML = '';
+
+            if (!weekPicker) {
+                tbody.innerHTML = '<tr><td colspan="2" class="p-3 text-center text-gray-500">กรุณาเลือกสัปดาห์ที่ต้องการสรุป</td></tr>';
+                return;
+            }
+
+            const [year, weekNum] = weekPicker.split('-W');
+            const weeklyTotals = {};
+
+            rooms.forEach(room => {
+                const roomDate = new Date(room.date);
+                const roomYear = roomDate.getFullYear();
+                
+                // คำนวณเลขสัปดาห์ของวันนั้นๆ
+                const firstDayOfYear = new Date(roomYear, 0, 1);
+                const pastDaysOfYear = (roomDate - firstDayOfYear) / 86400000;
+                const calculatedWeek = Math.ceil((pastDaysOfYear + firstDayOfYear.getDay() + 1) / 7);
+
+                if (roomYear.toString() === year && calculatedWeek.toString().padStart(2, '0') === weekNum) {
+                    if (room.students.length > 0 && room.totalScore > 0) {
+                        const avgScore = room.totalScore / room.students.length;
+                        room.students.forEach(studentId => {
+                            weeklyTotals[studentId] = (weeklyTotals[studentId] || 0) + avgScore;
+                        });
+                    }
+                }
+            });
+
+            const sorted = Object.entries(weeklyTotals).sort((a, b) => b[1] - a[1]);
+            if (sorted.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="2" class="p-3 text-center text-gray-500">ไม่มีข้อมูลคะแนนในสัปดาห์นี้</td></tr>';
+                return;
+            }
+
+            sorted.forEach(([studentId, score]) => {
+                tbody.innerHTML += `
+                    <tr class="border-b">
+                        <td class="p-3 font-medium">${studentId}</td>
+                        <td class="p-3 text-right text-purple-600 font-bold">${score.toFixed(2)}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Render หน้าจอทั้งหมด
+        function renderAll() {
+            // Render ตัวเลือกห้องในแบบฟอร์มเช็กอิน
+            const select = document.getElementById('checkin-room-select');
+            select.innerHTML = '<option value="">-- เลือกห้องเรียน --</option>';
+            rooms.forEach(room => {
+                select.innerHTML += `<option value="${room.id}">${room.name} (${room.date})</option>`;
+            });
+
+            // Render รายการห้องเรียน (ตารางหลัก)
+            const roomsTable = document.getElementById('rooms-list');
+            roomsTable.innerHTML = '';
+            if (rooms.length === 0) {
+                roomsTable.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-gray-500">ยังไม่มีห้องเรียนในระบบ</td></tr>';
+            } else {
+                rooms.forEach(room => {
+                    const avgScore = room.students.length > 0 ? (room.totalScore / room.students.length).toFixed(2) : 0;
+                    roomsTable.innerHTML += `
+                        <tr class="border-b hover:bg-gray-50">
+                            <td class="p-3 font-semibold">${room.name}</td>
+                            <td class="p-3 text-sm text-gray-600">${room.date} ${room.time}</td>
+                            <td class="p-3">
+                                <span class="text-xs bg-gray-200 px-2 py-1 rounded">เช็กอินแล้ว ${room.students.length} คน</span>
+                                <div class="text-xs text-gray-500 mt-1">${room.students.join(', ') || '-'}</div>
+                            </td>
+                            <td class="p-3">
+                                <div class="flex items-center gap-2">
+                                    <input type="number" id="score-input-${room.id}" value="${room.totalScore || ''}" placeholder="คะแนนรวม" class="w-24 p-1 border rounded text-sm">
+                                    <button onclick="assignScore('${room.id}')" class="bg-blue-500 text-white text-xs px-3 py-1.5 rounded hover:bg-blue-600">บันทึก</button>
+                                </div>
+                                ${room.totalScore > 0 ? `<div class="text-xs text-green-600 mt-1">เฉลี่ยคนละ ${avgScore} คะแนน</div>` : ''}
+                            </td>
+                            <td class="p-3 text-center">
+                                <button onclick="deleteRoom('${room.id}')" class="bg-red-500 text-white text-xs px-3 py-1.5 rounded hover:bg-red-600">ลบ</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+
+            // Render คะแนนรวมทั้งหมด
+            const totalsTable = document.getElementById('total-scores-list');
+            totalsTable.innerHTML = '';
+            const totals = calculateTotalScores();
+            const sortedTotals = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+
+            if (sortedTotals.length === 0) {
+                totalsTable.innerHTML = '<tr><td colspan="2" class="p-4 text-center text-gray-500">ยังไม่มีคะแนนสะสม</td></tr>';
+            } else {
+                sortedTotals.forEach(([studentId, score]) => {
+                    totalsTable.innerHTML += `
+                        <tr class="border-b">
+                            <td class="p-3 font-medium">${studentId}</td>
+                            <td class="p-3 text-right text-green-600 font-bold">${score.toFixed(2)}</td>
+                        </tr>
+                    `;
+                });
+            }
+        }
+
+        // เริ่มต้นการทำงาน
+        renderAll();
+    </script>
+</body>
+</html>
