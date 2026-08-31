@@ -3,64 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบจัดการห้องเรียนและเช็กชื่อสะสมคะแนน</title>
+    <title>Boss and Check-in</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-100 font-sans p-4 md:p-8">
     <div class="max-w-6xl mx-auto space-y-6">
         
-        <h1 class="text-3xl font-bold text-center text-blue-600 mb-8">ระบบจัดการห้องเรียน & เช็กชื่อสะสมคะแนน</h1>
+        <h1 class="text-3xl font-bold text-center text-blue-600 mb-8">Boss and Check-in</h1>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="bg-white p-6 rounded-xl shadow-md">
-                <h2 class="text-xl font-bold mb-4 text-gray-800">1. สร้างห้องเรียนใหม่</h2>
+                <h2 class="text-xl font-bold mb-4 text-gray-800">1. Create a boss room</h2>
                 <form id="create-room-form" class="space-y-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">ชื่อห้องเรียน</label>
+                        <label class="block text-sm font-medium text-gray-700">NameBoss</label>
                         <input type="text" id="room-name" required class="w-full mt-1 p-2 border rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-sm font-medium text-gray-700">วันที่</label>
+                            <label class="block text-sm font-medium text-gray-700">dete</label>
                             <input type="date" id="room-date" required class="w-full mt-1 p-2 border rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700">เวลา</label>
+                            <label class="block text-sm font-medium text-gray-700">time</label>
                             <input type="time" id="room-time" required class="w-full mt-1 p-2 border rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
                         </div>
                     </div>
-                    <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition">สร้างห้องเรียน</button>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition">Create room</button>
                 </form>
             </div>
 
             <div class="bg-white p-6 rounded-xl shadow-md">
-                <h2 class="text-xl font-bold mb-4 text-gray-800">2. เช็กอินเข้าห้องเรียน</h2>
+                <h2 class="text-xl font-bold mb-4 text-gray-800">2. Check-in</h2>
                 <form id="checkin-form" class="space-y-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">เลือกห้องเรียน</label>
+                        <label class="block text-sm font-medium text-gray-700">Selec room</label>
                         <select id="checkin-room-select" required class="w-full mt-1 p-2 border rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
-                            <option value="">-- เลือกห้องเรียน --</option>
+                            <option value="">-- Selec room --</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">รหัสนักเรียน / ผู้ใช้งาน</label>
+                        <label class="block text-sm font-medium text-gray-700">No.</label>
                         <input type="text" id="student-id" placeholder="เช่น 66001" required class="w-full mt-1 p-2 border rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
                     </div>
-                    <button type="submit" class="w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700 transition">ลงชื่อเข้าเรียน</button>
+                    <button type="submit" class="w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700 transition">Check-in</button>
                 </form>
             </div>
         </div>
 
         <div class="bg-white p-6 rounded-xl shadow-md">
-            <h2 class="text-xl font-bold mb-4 text-gray-800">3. รายการห้องเรียนและการให้คะแนน</h2>
+            <h2 class="text-xl font-bold mb-4 text-gray-800">3. Boss List</h2>
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-gray-100 text-gray-700 border-b">
-                            <th class="p-3">ชื่อห้องเรียน</th>
-                            <th class="p-3">วัน-เวลา</th>
-                            <th class="p-3">ผู้เช็กชื่อเข้าเรียน</th>
-                            <th class="p-3">ให้คะแนนห้อง</th>
+                            <th class="p-3">boss room</th>
+                            <th class="p-3">date-time</th>
+                            <th class="p-3">No.</th>
+                            <th class="p-3">USDT</th>
                             <th class="p-3 text-center">จัดการ</th>
                         </tr>
                     </thead>
@@ -72,13 +72,13 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="bg-white p-6 rounded-xl shadow-md">
-                <h2 class="text-xl font-bold mb-4 text-gray-800">4. คะแนนรวมสะสมทุกห้อง</h2>
+                <h2 class="text-xl font-bold mb-4 text-gray-800">4. Total</h2>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="bg-gray-100 text-gray-700 border-b">
-                                <th class="p-3">รหัสนักเรียน</th>
-                                <th class="p-3 text-right">คะแนนรวมสะสม</th>
+                                <th class="p-3">No.</th>
+                                <th class="p-3 text-right">USDTtotal</th>
                             </tr>
                         </thead>
                         <tbody id="total-scores-list">
@@ -88,7 +88,7 @@
             </div>
 
             <div class="bg-white p-6 rounded-xl shadow-md">
-                <h2 class="text-xl font-bold mb-4 text-gray-800">5. สรุปคะแนนประจำสัปดาห์</h2>
+                <h2 class="text-xl font-bold mb-4 text-gray-800">5. USDEweek</h2>
                 <div class="flex gap-2 mb-4">
                     <input type="week" id="weekly-picker" class="p-2 border rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
                     <button onclick="renderWeeklySummary()" class="bg-purple-600 text-white px-4 py-2 rounded-md hover:bg-purple-700 transition">สรุปคะแนน</button>
@@ -97,8 +97,8 @@
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="bg-gray-100 text-gray-700 border-b">
-                                <th class="p-3">รหัสนักเรียน</th>
-                                <th class="p-3 text-right">คะแนนสัปดาห์นี้</th>
+                                <th class="p-3">No.</th>
+                                <th class="p-3 text-right">USDTweek</th>
                             </tr>
                         </thead>
                         <tbody id="weekly-scores-list">
